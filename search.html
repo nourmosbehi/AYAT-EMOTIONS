@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>البحث - آيات المشاعر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Lateef:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <button class="back-btn" onclick="history.back()">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <div class="page-title">
+                <h1>البحث</h1>
+                <p>ابحث في القرآن الكريم</p>
+            </div>
+            
+            <button class="icon-btn" id="voiceSearch">
+                <i class="fas fa-microphone"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="search-section">
+            <div class="search-main-box">
+                <div class="search-input-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="mainSearch" placeholder="ابحث في القرآن الكريم..." autofocus>
+                    <button class="search-btn" onclick="performSearch()">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+                
+                <div class="search-options">
+                    <div class="option-group">
+                        <label>نوع البحث:</label>
+                        <div class="option-buttons">
+                            <button class="option-btn active" data-type="all">الكل</button>
+                            <button class="option-btn" data-type="arabic">النص العربي</button>
+                            <button class="option-btn" data-type="translation">الترجمة</button>
+                            <button class="option-btn" data-type="explanation">التفسير</button>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>السور:</label>
+                        <select id="surahFilter">
+                            <option value="all">جميع السور</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>المشاعر:</label>
+                        <select id="emotionFilter">
+                            <option value="all">جميع المشاعر</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>عدد النتائج:</label>
+                        <select id="resultsLimit">
+                            <option value="10">10 نتائج</option>
+                            <option value="25" selected>25 نتيجة</option>
+                            <option value="50">50 نتيجة</option>
+                            <option value="100">100 نتيجة</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h2 id="resultsCount">0 نتيجة</h2>
+                <button class="btn secondary-btn" onclick="clearSearch()">
+                    <i class="fas fa-times"></i>
+                    مسح البحث
+                </button>
+            </div>
+            
+            <div class="results-list" id="resultsList"></div>
+            
+            <div class="pagination" id="pagination"></div>
+        </section>
+
+        <section class="quick-search">
+            <h2>البحث السريع</h2>
+            <div class="quick-buttons">
+                <button class="quick-btn" onclick="quickSearch('الرحمة')">
+                    <i class="fas fa-hands-helping"></i>
+                    الرحمة
+                </button>
+                <button class="quick-btn" onclick="quickSearch('الصبر')">
+                    <i class="fas fa-hourglass-half"></i>
+                    الصبر
+                </button>
+                <button class="quick-btn" onclick="quickSearch('الأمل')">
+                    <i class="fas fa-sun"></i>
+                    الأمل
+                </button>
+                <button class="quick-btn" onclick="quickSearch('التوكل')">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    التوكل
+                </button>
+                <button class="quick-btn" onclick="quickSearch('المغفرة')">
+                    <i class="fas fa-redo"></i>
+                    المغفرة
+                </button>
+                <button class="quick-btn" onclick="quickSearch('الجنة')">
+                    <i class="fas fa-star"></i>
+                    الجنة
+                </button>
+            </div>
+        </section>
+
+        <section class="search-history" id="searchHistorySection">
+            <div class="section-header">
+                <h2>سجل البحث</h2>
+                <button class="btn text-btn" onclick="clearHistory()">
+                    <i class="fas fa-trash"></i>
+                    مسح السجل
+                </button>
+            </div>
+            
+            <div class="history-list" id="historyList"></div>
+        </section>
+    </main>
+
+    <footer class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="emotions.html" class="nav-item">
+            <i class="fas fa-heart"></i>
+            <span>المشاعر</span>
+        </a>
+        <a href="search.html" class="nav-item active">
+            <i class="fas fa-search"></i>
+            <span>بحث</span>
+        </a>
+        <a href="favorites.html" class="nav-item">
+            <i class="fas fa-bookmark"></i>
+            <span>المفضلة</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>حسابي</span>
+        </a>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/database.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/audio.js"></script>
+    <script>
+        let currentResults = [];
+        let currentPage = 1;
+        let resultsPerPage = 10;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            populateFilters();
+            loadSearchHistory();
+            setupEventListeners();
+        });
+        
+        function populateFilters() {
+            const surahFilter = document.getElementById('surahFilter');
+            const emotionFilter = document.getElementById('emotionFilter');
+            
+            if (surahFilter) {
+                // بيانات تجريبية للسور
+                const surahs = [
+                    "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة",
+                    "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس",
+                    "هود", "يوسف", "الرعد", "إبراهيم", "الحجر"
+                ];
+                
+                surahs.forEach(surah => {
+                    const option = document.createElement('option');
+                    option.value = surah;
+                    option.textContent = surah;
+                    surahFilter.appendChild(option);
+                });
+            }
+            
+            if (emotionFilter) {
+                // بيانات تجريبية للمشاعر
+                const emotions = [
+                    "الرحمة", "الصبر", "الأمل", "التوكل", 
+                    "المغفرة", "الجنة", "الخوف", "الرجاء",
+                    "التوبة", "الشكر", "الصدق", "التواضع"
+                ];
+                
+                emotions.forEach(emotion => {
+                    const option = document.createElement('option');
+                    option.value = emotion;
+                    option.textContent = emotion;
+                    emotionFilter.appendChild(option);
+                });
+            }
+        }
+        
+        function setupEventListeners() {
+            const mainSearch = document.getElementById('mainSearch');
+            if (mainSearch) {
+                mainSearch.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performSearch();
+                    }
+                });
+            }
+            
+            const voiceSearch = document.getElementById('voiceSearch');
+            if (voiceSearch) {
+                voiceSearch.addEventListener('click', startVoiceSearch);
+            }
+            
+            const optionButtons = document.querySelectorAll('.option-btn');
+            optionButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        }
+        
+        function performSearch() {
+            const query = document.getElementById('mainSearch').value.trim();
+            if (!query) {
+                showToast('الرجاء إدخال كلمة للبحث', 'warning');
+                return;
+            }
+            
+            const searchType = document.querySelector('.option-btn.active').dataset.type;
+            const surah = document.getElementById('surahFilter').value;
+            const emotion = document.getElementById('emotionFilter').value;
+            const limit = parseInt(document.getElementById('resultsLimit').value);
+            
+            resultsPerPage = limit;
+            
+            // بيانات تجريبية للنتائج
+            const mockResults = generateMockResults(query, surah, emotion, limit);
+            
+            currentResults = mockResults;
+            currentPage = 1;
+            
+            displayResults();
+            addToSearchHistory(query, currentResults.length);
+            
+            const resultsSection = document.getElementById('resultsSection');
+            if (resultsSection) {
+                resultsSection.style.display = 'block';
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        function generateMockResults(query, surah, emotion, limit) {
+            const mockVerses = [
+                {
+                    id: 1,
+                    surah: "البقرة",
+                    ayah: 255,
+                    arabic: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+                    translation: "الله لا إله إلا هو الحي القيوم، لا تأخذه سنة ولا نوم، له ما في السماوات وما في الأرض، من ذا الذي يشفع عنده إلا بإذنه، يعلم ما بين أيديهم وما خلفهم، ولا يحيطون بشيء من علمه إلا بما شاء، وسع كرسيه السماوات والأرض، ولا يؤوده حفظهما، وهو العلي العظيم",
+                    emotion: "التوكل"
+                },
+                {
+                    id: 2,
+                    surah: "الرحمن",
+                    ayah: 78,
+                    arabic: "تَبَارَكَ اسْمُ رَبِّكَ ذِي الْجَلَالِ وَالْإِكْرَامِ",
+                    translation: "تبارك اسم ربك ذي الجلال والإكرام",
+                    emotion: "الشكر"
+                },
+                {
+                    id: 3,
+                    surah: "يس",
+                    ayah: 58,
+                    arabic: "سَلَامٌ قَوْلًا مِنْ رَبٍّ رَحِيمٍ",
+                    translation: "سلام قولاً من رب رحيم",
+                    emotion: "الرحمة"
+                },
+                {
+                    id: 4,
+                    surah: "الشرح",
+                    ayah: 5,
+                    arabic: "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+                    translation: "فإن مع العسر يسراً",
+                    emotion: "الأمل"
+                },
+                {
+                    id: 5,
+                    surah: "البقرة",
+                    ayah: 286,
+                    arabic: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+                    translation: "لا يكلف الله نفساً إلا وسعها",
+                    emotion: "الرحمة"
+                }
+            ];
+            
+            // تصفية حسب السورة والمشاعر
+            let filtered = mockVerses.filter(verse => {
+                if (surah !== 'all' && verse.surah !== surah) return false;
+                if (emotion !== 'all' && verse.emotion !== emotion) return false;
+                return true;
+            });
+            
+            // تقييد النتائج
+            return filtered.slice(0, limit);
+        }
+        
+        function displayResults() {
+            const resultsList = document.getElementById('resultsList');
+            const resultsCount = document.getElementById('resultsCount');
+            const pagination = document.getElementById('pagination');
+            
+            if (!resultsList || !resultsCount || !pagination) return;
+            
+            if (currentResults.length === 0) {
+                resultsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <h3>لا توجد نتائج</h3>
+                        <p>حاول البحث بكلمات أخرى</p>
+                    </div>
+                `;
+                resultsCount.textContent = '0 نتيجة';
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            const startIndex = (currentPage - 1) * resultsPerPage;
+            const endIndex = Math.min(startIndex + resultsPerPage, currentResults.length);
+            const pageResults = currentResults.slice(startIndex, endIndex);
+            
+            resultsCount.textContent = `${currentResults.length} نتيجة`;
+            
+            resultsList.innerHTML = '';
+            
+            pageResults.forEach(result => {
+                const emotionColor = getEmotionColor(result.emotion);
+                const isFavorite = localStorage.getItem(`favorite_${result.id}`) === 'true';
+                
+                const resultElement = document.createElement('div');
+                resultElement.className = 'verse-item';
+                resultElement.dataset.verseId = result.id;
+                
+                resultElement.innerHTML = `
+                    <div class="verse-decoration">
+                        <span class="decoration-start">﴿</span>
+                        <span class="decoration-end">﴾</span>
+                    </div>
+                    
+                    <button class="play-audio-btn" data-verse-id="${result.id}" title="تشغيل الآية">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    
+                    <div class="verse-header">
+                        <div class="emotion-tag" style="background: ${emotionColor}20; color: ${emotionColor}; border-color: ${emotionColor};">
+                            <i class="fas fa-heart"></i>
+                            ${result.emotion}
+                        </div>
+                        <div class="verse-info">
+                            ${result.surah}:${result.ayah}
+                        </div>
+                    </div>
+                    
+                    <div class="arabic-text">
+                        ${result.arabic}
+                    </div>
+                    
+                    <div class="translation">
+                        ${result.translation}
+                    </div>
+                    
+                    <div class="verse-actions">
+                        <button class="action-btn ${isFavorite ? 'favorited' : ''}" 
+                                onclick="toggleFavorite(${result.id}, this)">
+                            <i class="fas fa-heart"></i>
+                            ${isFavorite ? 'محفوظة' : 'حفظ'}
+                        </button>
+                        
+                        <button class="action-btn" onclick="shareVerse(${result.id})">
+                            <i class="fas fa-share-alt"></i>
+                            مشاركة
+                        </button>
+                        
+                        <button class="action-btn" onclick="viewExplanation(${result.id})">
+                            <i class="fas fa-book-open"></i>
+                            التفسير
+                        </button>
+                    </div>
+                `;
+                
+                resultsList.appendChild(resultElement);
+            });
+            
+            setupPagination();
+        }
+        
+        function getEmotionColor(emotionName) {
+            const emotionColors = {
+                "الرحمة": "#1a472a",
+                "الصبر": "#2e5a3c",
+                "الأمل": "#c19a6b",
+                "التوكل": "#d4af37",
+                "المغفرة": "#8a6d3b",
+                "الجنة": "#27ae60",
+                "الخوف": "#c0392b",
+                "الرجاء": "#2980b9",
+                "التوبة": "#8e44ad",
+                "الشكر": "#16a085",
+                "الصدق": "#2c3e50",
+                "التواضع": "#7f8c8d"
+            };
+            return emotionColors[emotionName] || '#1a472a';
+        }
+        
+        function setupPagination() {
+            const pagination = document.getElementById('pagination');
+            if (!pagination) return;
+            
+            const totalPages = Math.ceil(currentResults.length / resultsPerPage);
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '';
+            
+            if (currentPage > 1) {
+                paginationHTML += `
+                    <button class="page-btn" onclick="goToPage(${currentPage - 1})">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                `;
+            }
+            
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                paginationHTML += `
+                    <button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">
+                        ${i}
+                    </button>
+                `;
+            }
+            
+            if (currentPage < totalPages) {
+                paginationHTML += `
+                    <button class="page-btn" onclick="goToPage(${currentPage + 1})">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                `;
+            }
+            
+            pagination.innerHTML = paginationHTML;
+        }
+        
+        function goToPage(page) {
+            currentPage = page;
+            displayResults();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function quickSearch(query) {
+            document.getElementById('mainSearch').value = query;
+            performSearch();
+        }
+        
+        function clearSearch() {
+            document.getElementById('mainSearch').value = '';
+            currentResults = [];
+            
+            const resultsSection = document.getElementById('resultsSection');
+            if (resultsSection) {
+                resultsSection.style.display = 'none';
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function addToSearchHistory(query, resultsCount) {
+            let history = JSON.parse(localStorage.getItem('search_history') || '[]');
+            
+            const historyItem = {
+                id: Date.now(),
+                query: query,
+                results: resultsCount,
+                timestamp: new Date().toISOString()
+            };
+            
+            history.unshift(historyItem);
+            
+            if (history.length > 20) {
+                history = history.slice(0, 20);
+            }
+            
+            localStorage.setItem('search_history', JSON.stringify(history));
+            
+            loadSearchHistory();
+        }
+        
+        function loadSearchHistory() {
+            const historyList = document.getElementById('historyList');
+            if (!historyList) return;
+            
+            const history = JSON.parse(localStorage.getItem('search_history') || '[]');
+            
+            if (history.length === 0) {
+                historyList.innerHTML = `
+                    <div class="empty-history">
+                        <i class="fas fa-history"></i>
+                        <p>لا يوجد سجل بحث</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            historyList.innerHTML = '';
+            
+            history.forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                
+                historyItem.innerHTML = `
+                    <div>
+                        <strong>${item.query}</strong>
+                        <span>
+                            <i class="fas fa-calendar-alt"></i>
+                            ${new Date(item.timestamp).toLocaleDateString('ar-EG')} - ${item.results} نتيجة
+                        </span>
+                    </div>
+                    <button class="icon-btn small" onclick="searchFromHistory('${item.query}')">
+                        <i class="fas fa-search"></i>
+                    </button>
+                `;
+                
+                historyItem.addEventListener('click', () => searchFromHistory(item.query));
+                
+                historyList.appendChild(historyItem);
+            });
+        }
+        
+        function searchFromHistory(query) {
+            document.getElementById('mainSearch').value = query;
+            performSearch();
+        }
+        
+        function clearHistory() {
+            localStorage.removeItem('search_history');
+            loadSearchHistory();
+            showToast('تم مسح سجل البحث', 'success');
+        }
+        
+        function startVoiceSearch() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+                
+                recognition.lang = 'ar-SA';
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('mainSearch').value = transcript;
+                    performSearch();
+                };
+                
+                recognition.onerror = function(event) {
+                    showToast('حدث خطأ في التعرف على الصوت', 'error');
+                };
+                
+                recognition.start();
+                
+                showToast('جاري الاستماع... تكلم الآن', 'info');
+            } else {
+                showToast('متصفحك لا يدعم التعرف على الصوت', 'warning');
+            }
+        }
+        
+        function toggleFavorite(verseId, button) {
+            const isFavorite = localStorage.getItem(`favorite_${verseId}`) === 'true';
+            localStorage.setItem(`favorite_${verseId}`, !isFavorite);
+            
+            if (button) {
+                if (!isFavorite) {
+                    button.classList.add('favorited');
+                    button.innerHTML = '<i class="fas fa-heart"></i> محفوظة';
+                    showToast('تمت إضافة الآية إلى المفضلة', 'success');
+                } else {
+                    button.classList.remove('favorited');
+                    button.innerHTML = '<i class="fas fa-heart"></i> حفظ';
+                    showToast('تمت إزالة الآية من المفضلة', 'info');
+                }
+            }
+        }
+        
+        function shareVerse(verseId) {
+            const verse = currentResults.find(v => v.id === verseId);
+            if (!verse) return;
+            
+            const shareText = `آية ${verse.surah}:${verse.ayah}\n${verse.arabic}\n\n${verse.translation}\n\nتم مشاركتها من تطبيق آيات المشاعر`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: `آية ${verse.surah}:${verse.ayah}`,
+                    text: shareText
+                });
+            } else {
+                navigator.clipboard.writeText(shareText);
+                showToast('تم نسخ الآية للمشاركة', 'success');
+            }
+        }
+        
+        function viewExplanation(verseId) {
+            showToast('جاري تحميل التفسير...', 'info');
+            // في التطبيق الحقيقي، ستكون هناك صفحة تفسير
+        }
+        
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) return;
+            
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas ${getToastIcon(type)}"></i>
+                <span>${message}</span>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        function getToastIcon(type) {
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+            return icons[type] || 'fa-info-circle';
+        }
+        
+        window.performSearch = performSearch;
+        window.quickSearch = quickSearch;
+        window.clearSearch = clearSearch;
+        window.searchFromHistory = searchFromHistory;
+        window.clearHistory = clearHistory;
+        window.startVoiceSearch = startVoiceSearch;
+        window.goToPage = goToPage;
+        window.toggleFavorite = toggleFavorite;
+        window.shareVerse = shareVerse;
+        window.viewExplanation = viewExplanation;
+    </script>
+    <style>
+        :root {
+            --primary-color: #1a472a;
+            --primary-light: #2e5a3c;
+            --primary-dark: #0d2818;
+            --secondary-color: #c19a6b;
+            --accent-color: #d4af37;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555;
+            --bg-primary: #fefefe;
+            --bg-secondary: #f5f5f5;
+            --bg-card: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(26, 71, 42, 0.1);
+            --shadow-md: 0 4px 16px rgba(26, 71, 42, 0.15);
+            --shadow-lg: 0 8px 32px rgba(26, 71, 42, 0.2);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --font-arabic: 'Scheherazade New', 'Amiri', serif;
+            --font-text: 'Amiri', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-text);
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            direction: rtl;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(26, 71, 42, 0.1);
+            z-index: 1000;
+            height: 70px;
+            padding-top: env(safe-area-inset-top);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            padding: 0 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-title h1 {
+            font-family: var(--font-arabic);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .page-title p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 2px 0 0 0;
+        }
+
+        .back-btn, .icon-btn {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover, .icon-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .main-content {
+            padding: 90px 20px 100px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-section {
+            margin-bottom: 30px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .search-main-box {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(26, 71, 42, 0.1);
+        }
+
+        .search-input-container {
+            position: relative;
+            display: flex;
+            margin-bottom: 25px;
+        }
+
+        .search-input-container i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 20px;
+        }
+
+        .search-input-container input {
+            width: 100%;
+            padding: 18px 60px 18px 20px;
+            border: 2px solid var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            font-size: 18px;
+            font-family: var(--font-arabic);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .search-input-container input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: var(--bg-card);
+            box-shadow: 0 0 0 3px rgba(26, 71, 42, 0.1);
+        }
+
+        .search-btn {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .search-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 15px 0;
+        }
+
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-group label {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .option-group label:before {
+            content: "•";
+            color: var(--primary-color);
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .option-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 12px 20px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            background: rgba(26, 71, 42, 0.1);
+            color: var(--primary-color);
+        }
+
+        .option-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-dark);
+            box-shadow: var(--shadow-sm);
+        }
+
+        select {
+            padding: 14px 16px;
+            border: 2px solid var(--bg-secondary);
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-text);
+            width: 100%;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(26, 71, 42, 0.1);
+        }
+
+        .results-section {
+            margin-bottom: 30px;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(26, 71, 42, 0.1);
+        }
+
+        .results-header h2 {
+            font-family: var(--font-arabic);
+            font-size: 24px;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            font-family: var(--font-text);
+        }
+
+        .secondary-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid transparent;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(26, 71, 42, 0.1);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .verse-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            border: 1px solid rgba(26, 71, 42, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .verse-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .verse-decoration {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            left: 20px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .decoration-start, .decoration-end {
+            color: var(--accent-color);
+            font-size: 24px;
+            opacity: 0.5;
+        }
+
+        .play-audio-btn {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            z-index: 2;
+        }
+
+        .play-audio-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .verse-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-right: 60px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .emotion-tag {
+            background: rgba(26, 71, 42, 0.1);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: var(--radius-lg);
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border: 2px solid;
+        }
+
+        .emotion-tag:hover {
+            background: rgba(26, 71, 42, 0.2);
+            transform: scale(1.05);
+        }
+
+        .emotion-tag i {
+            font-size: 18px;
+        }
+
+        .verse-info {
+            font-size: 16px;
+            color: var(--accent-color);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-family: var(--font-arabic);
+            font-weight: 600;
+        }
+
+        .arabic-text {
+            font-family: var(--font-arabic);
+            font-size: 28px;
+            line-height: 2.2;
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            letter-spacing: -1px;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .arabic-text:before {
+            content: "﴿";
+            position: absolute;
+            right: 0;
+            top: -10px;
+            color: var(--accent-color);
+            font-size: 32px;
+            opacity: 0.3;
+        }
+
+        .arabic-text:after {
+            content: "﴾";
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            color: var(--accent-color);
+            font-size: 32px;
+            opacity: 0.3;
+        }
+
+        .translation {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            text-align: center;
+            font-style: italic;
+            line-height: 1.8;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border-right: 4px solid var(--secondary-color);
+        }
+
+        .verse-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            padding: 16px 20px;
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            font-family: var(--font-text);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .action-btn:hover {
+            background: rgba(26, 71, 42, 0.1);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .action-btn.favorited {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .action-btn.favorited:hover {
+            background: var(--primary-dark);
+        }
+
+        .action-btn:first-child {
+            grid-column: 1 / -1;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--bg-secondary);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .page-btn:hover:not(.active) {
+            background: var(--bg-secondary);
+            border-color: var(--primary-light);
+        }
+
+        .page-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-dark);
+            box-shadow: var(--shadow-sm);
+            transform: scale(1.05);
+        }
+
+        .quick-search {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(26, 71, 42, 0.1);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .quick-search h2 {
+            font-family: var(--font-arabic);
+            font-size: 26px;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .quick-search h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            border-radius: var(--radius-full);
+        }
+
+        .quick-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .quick-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            padding: 25px 15px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            transform: translateX(100%);
+            transition: transform 0.6s ease;
+        }
+
+        .quick-btn:hover {
+            background: rgba(26, 71, 42, 0.1);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .quick-btn:hover:before {
+            transform: translateX(0);
+        }
+
+        .quick-btn i {
+            font-size: 32px;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .quick-btn:hover i {
+            transform: scale(1.1);
+            color: var(--primary-dark);
+        }
+
+        .quick-btn span {
+            font-size: 18px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-family: var(--font-arabic);
+        }
+
+        .search-history {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(26, 71, 42, 0.1);
+            animation: fadeIn 1s ease;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--bg-secondary);
+        }
+
+        .section-header h2 {
+            font-family: var(--font-arabic);
+            font-size: 26px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-header h2:before {
+            content: "📜";
+            font-size: 24px;
+        }
+
+        .text-btn {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .text-btn:hover {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px 5px;
+        }
+
+        .history-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .history-list::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-full);
+        }
+
+        .history-list::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: var(--radius-full);
+        }
+
+        .history-list::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        .history-item {
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-right: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .history-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--primary-light));
+            transform: translateY(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .history-item:hover {
+            background: rgba(26, 71, 42, 0.1);
+            transform: translateX(-8px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .history-item:hover:before {
+            transform: translateY(0);
+        }
+
+        .history-item strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .history-item span {
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .history-item span i {
+            font-size: 14px;
+            color: var(--accent-color);
+        }
+
+        .icon-btn.small {
+            background: rgba(26, 71, 42, 0.1);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            color: var(--primary-color);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn.small:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .empty-history, .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-history i, .empty-state i {
+            font-size: 64px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-history p, .empty-state h3 {
+            font-size: 20px;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-family: var(--font-arabic);
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(26, 71, 42, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-secondary);
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%) scaleX(0);
+            width: 60%;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: var(--radius-full);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+            margin-bottom: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item span {
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: var(--primary-color);
+            background: rgba(26, 71, 42, 0.1);
+        }
+
+        .nav-item:hover:before {
+            transform: translateX(50%) scaleX(1);
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+            background: rgba(26, 71, 42, 0.1);
+        }
+
+        .nav-item.active:before {
+            transform: translateX(50%) scaleX(1);
+        }
+
+        .nav-item.active i {
+            transform: scale(1.1);
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 90px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .toast {
+            padding: 18px 24px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-right: 6px solid var(--primary-color);
+            max-width: 500px;
+            margin: 0 auto;
+            border: 1px solid rgba(26, 71, 42, 0.1);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+        }
+
+        .toast.success {
+            border-right-color: #27ae60;
+        }
+
+        .toast.success i {
+            color: #27ae60;
+        }
+
+        .toast.error {
+            border-right-color: #c0392b;
+        }
+
+        .toast.error i {
+            color: #c0392b;
+        }
+
+        .toast.warning {
+            border-right-color: #f39c12;
+        }
+
+        .toast.warning i {
+            color: #f39c12;
+        }
+
+        .toast.info {
+            border-right-color: #3498db;
+        }
+
+        .toast.info i {
+            color: #3498db;
+        }
+
+        .toast i {
+            font-size: 22px;
+        }
+
+        .toast span {
+            flex: 1;
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 15px;
+            }
+            
+            .main-content {
+                padding: 80px 15px 90px;
+            }
+            
+            .search-main-box,
+            .quick-search,
+            .search-history {
+                padding: 20px;
+            }
+            
+            .search-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .verse-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                padding-right: 0;
+            }
+            
+            .arabic-text {
+                font-size: 24px;
+                padding: 0 10px;
+            }
+            
+            .verse-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-btn:first-child {
+                grid-column: 1;
+            }
+            
+            .play-audio-btn {
+                position: relative;
+                left: 0;
+                top: 0;
+                margin-bottom: 15px;
+                align-self: flex-start;
+            }
+            
+            .bottom-nav {
+                padding: 10px 15px calc(10px + env(safe-area-inset-bottom));
+            }
+            
+            .nav-item {
+                padding: 8px 10px;
+                max-width: 70px;
+            }
+            
+            .nav-item i {
+                font-size: 20px;
+            }
+            
+            .nav-item span {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            html {
+                font-size: 14px;
+            }
+            
+            .quick-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title h1 {
+                font-size: 20px;
+            }
+            
+            .arabic-text {
+                font-size: 22px;
+            }
+            
+            .search-input-container input {
+                padding: 16px 50px 16px 16px;
+                font-size: 16px;
+            }
+            
+            .search-btn {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .option-btn {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</body>
+</html>

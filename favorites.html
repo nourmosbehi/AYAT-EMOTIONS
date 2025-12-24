@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>المفضلة - آيات المشاعر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Lateef:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <style>
+        
+        :root {
+            
+            --primary-color: #1a472a;
+            --primary-light: #2e5a3c;
+            --primary-dark: #0d2818;
+            --secondary-color: #c19a6b;
+            --accent-color: #d4af37;
+            
+           
+            --text-primary: #1a1a1a;
+            --text-secondary: #555;
+            --text-light: #888;
+            --text-on-dark: #ffffff;
+            
+          
+            --bg-primary: #fefefe;
+            --bg-secondary: #f5f5f5;
+            --bg-tertiary: #f0f0f0;
+            --bg-card: #ffffff;
+            
+            
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --error-color: #e74c3c;
+            --info-color: #3498db;
+            
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+            
+           
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            
+          
+            --font-arabic: 'Scheherazade New', 'Amiri', serif;
+            --font-text: 'Amiri', serif;
+        }
+
+       
+        [data-theme="dark"] {
+            --primary-color: #2e5a3c;
+            --primary-light: #3d6b4d;
+            --primary-dark: #1e472a;
+            --secondary-color: #d4b58c;
+            --accent-color: #e8c55c;
+            
+           
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-light: #999999;
+            
+           
+            --bg-primary: #121212;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #2a2a2a;
+            --bg-card: #1e1e1e;
+            
+           
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-text);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            direction: rtl;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+       
+        .app-header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(26, 71, 42, 0.1);
+            z-index: 1000;
+            height: 70px;
+            padding-top: env(safe-area-inset-top);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            padding: 0 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .page-title h1 {
+            font-family: var(--font-arabic);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .page-title p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 2px 0 0 0;
+        }
+
+        .back-btn, .icon-btn {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover, .icon-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+       
+        .sort-panel {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            z-index: 999;
+            display: none;
+            box-shadow: var(--shadow-md);
+            border-top: 1px solid rgba(26, 71, 42, 0.1);
+            animation: slideDown 0.3s ease;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .sort-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--bg-tertiary);
+        }
+
+        .sort-header h3 {
+            font-family: var(--font-arabic);
+            font-size: 18px;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .close-sort {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-sort:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .sort-options {
+            padding: 20px;
+        }
+
+        .sort-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sort-option:hover {
+            background: rgba(26, 71, 42, 0.1);
+        }
+
+        .sort-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-color);
+        }
+
+        .sort-option span {
+            flex: 1;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        .sort-actions {
+            padding: 20px;
+            border-top: 1px solid var(--bg-tertiary);
+        }
+
+   
+        .main-content {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+    
+        .empty-favorites {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(26, 71, 42, 0.1);
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(26, 71, 42, 0.1), rgba(26, 71, 42, 0.05));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: var(--primary-color);
+            font-size: 50px;
+        }
+
+        .empty-favorites h2 {
+            font-family: var(--font-arabic);
+            font-size: 28px;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .empty-favorites p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .empty-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+     
+        .favorites-container {
+            margin-top: 20px;
+        }
+
+       
+        .favorites-groups {
+            margin-bottom: 30px;
+        }
+
+        .group-header {
+            font-family: var(--font-arabic);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(26, 71, 42, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .group-header i {
+            color: var(--accent-color);
+        }
+
+      
+        .all-favorites {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .verse-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 25px 20px 20px;
+            box-shadow: var(--shadow-md);
+            border-right: 5px solid var(--primary-color);
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .verse-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .verse-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            transform: translateX(100%);
+            transition: transform 0.6s ease;
+        }
+
+        .verse-item:hover:before {
+            transform: translateX(0);
+        }
+
+        .play-audio-btn {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            z-index: 2;
+        }
+
+        .play-audio-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .play-audio-btn.playing {
+            background: var(--error-color);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(231, 76, 60, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+            }
+        }
+
+        .verse-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-right: 60px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .emotion-tag {
+            background: rgba(26, 71, 42, 0.1);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid;
+        }
+
+        .verse-info {
+            font-size: 14px;
+            color: var(--accent-color);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-family: var(--font-arabic);
+            font-weight: 600;
+        }
+
+        .arabic-text {
+            font-family: var(--font-arabic);
+            font-size: 24px;
+            line-height: 2;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--text-primary);
+            position: relative;
+        }
+
+        .arabic-text:before {
+            content: "﴿";
+            position: absolute;
+            right: 0;
+            top: -10px;
+            color: var(--accent-color);
+            font-size: 30px;
+            opacity: 0.3;
+        }
+
+        .arabic-text:after {
+            content: "﴾";
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            color: var(--accent-color);
+            font-size: 30px;
+            opacity: 0.3;
+        }
+
+        .translation {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            text-align: center;
+            font-style: italic;
+            padding: 15px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            line-height: 1.8;
+        }
+
+        .verse-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 12px 20px;
+            border: 2px solid transparent;
+            border-radius: var(--radius-lg);
+            font-family: var(--font-text);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .action-btn.favorited {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .action-btn.favorited:hover {
+            background: var(--primary-dark);
+        }
+
+        .action-btn:not(.favorited) {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .action-btn:not(.favorited):hover {
+            background: rgba(26, 71, 42, 0.1);
+            color: var(--primary-color);
+        }
+
+        .action-btn.danger {
+            background: var(--error-color);
+            color: white;
+        }
+
+        .action-btn.danger:hover {
+            background: #c0392b;
+        }
+
+        
+        .favorites-tools {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            right: 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid rgba(26, 71, 42, 0.1);
+        }
+
+        .tool-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: var(--radius-lg);
+            font-family: var(--font-text);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--text-primary);
+        }
+
+        .tool-btn:hover {
+            background: rgba(26, 71, 42, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .tool-btn.danger {
+            color: var(--error-color);
+        }
+
+        .tool-btn.danger:hover {
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+       
+        .confirmation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .confirmation-content {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .confirmation-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(243, 156, 18, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--warning-color);
+            font-size: 36px;
+        }
+
+        .confirmation-content h3 {
+            font-family: var(--font-arabic);
+            font-size: 22px;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .confirmation-content p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .confirmation-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-family: var(--font-text);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .primary-btn {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .secondary-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--bg-tertiary);
+        }
+
+        .secondary-btn:hover {
+            background: var(--bg-tertiary);
+            transform: translateY(-2px);
+        }
+
+        .danger-btn {
+            background: var(--error-color);
+            color: white;
+        }
+
+        .danger-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.2);
+        }
+
+     
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(26, 71, 42, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-secondary);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 80px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--primary-color);
+            background: rgba(26, 71, 42, 0.1);
+        }
+
+        .nav-item i {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item span {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 90px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .toast {
+            padding: 18px 24px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-right: 6px solid var(--primary-color);
+            max-width: 500px;
+            margin: 0 auto;
+            border: 1px solid rgba(26, 71, 42, 0.1);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+        }
+
+        .toast.success {
+            border-right-color: var(--success-color);
+        }
+
+        .toast.success i {
+            color: var(--success-color);
+        }
+
+        .toast.error {
+            border-right-color: var(--error-color);
+        }
+
+        .toast.error i {
+            color: var(--error-color);
+        }
+
+        .toast.warning {
+            border-right-color: var(--warning-color);
+        }
+
+        .toast.warning i {
+            color: var(--warning-color);
+        }
+
+        .toast.info {
+            border-right-color: var(--info-color);
+        }
+
+        .toast.info i {
+            color: var(--info-color);
+        }
+
+        .toast i {
+            font-size: 22px;
+        }
+
+        .toast span {
+            flex: 1;
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+       
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 15px;
+            }
+            
+            .main-content {
+                padding: 15px;
+                padding-bottom: 150px;
+            }
+            
+            .verse-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                padding-right: 0;
+            }
+            
+            .arabic-text {
+                font-size: 22px;
+            }
+            
+            .verse-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .favorites-tools {
+                bottom: 70px;
+                left: 15px;
+                right: 15px;
+            }
+            
+            .empty-actions {
+                flex-direction: column;
+            }
+            
+            .empty-actions .btn {
+                width: 100%;
+                max-width: 250px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .arabic-text {
+                font-size: 20px;
+            }
+            
+            .translation {
+                font-size: 16px;
+            }
+            
+            .nav-item {
+                padding: 6px 8px;
+                max-width: 70px;
+            }
+            
+            .nav-item i {
+                font-size: 20px;
+            }
+            
+            .nav-item span {
+                font-size: 11px;
+            }
+            
+            .favorites-tools {
+                padding: 12px;
+                flex-wrap: wrap;
+            }
+            
+            .tool-btn {
+                min-width: calc(50% - 5px);
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <header class="app-header">
+        <div class="header-container">
+            <button class="back-btn" onclick="history.back()">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <div class="page-title">
+                <h1>المفضلة</h1>
+                <p id="favoritesCountText">0 آية محفوظة</p>
+            </div>
+            
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleTheme()" title="تبديل الوضع">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="icon-btn" id="sortToggle" onclick="toggleSort()">
+                    <i class="fas fa-sort"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="sort-panel" id="sortPanel">
+        <div class="sort-header">
+            <h3>ترتيب المفضلة</h3>
+            <button class="close-sort" onclick="toggleSort()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sort-options">
+            <label class="sort-option">
+                <input type="radio" name="sort" value="date" checked>
+                <span>الأحدث أولاً</span>
+            </label>
+            <label class="sort-option">
+                <input type="radio" name="sort" value="surah">
+                <span>حسب السور</span>
+            </label>
+            <label class="sort-option">
+                <input type="radio" name="sort" value="emotion">
+                <span>حسب المشاعر</span>
+            </label>
+            <label class="sort-option">
+                <input type="radio" name="sort" value="alphabetical">
+                <span>أبجدياً</span>
+            </label>
+            <label class="sort-option">
+                <input type="radio" name="sort" value="added">
+                <span>حسب تاريخ الإضافة</span>
+            </label>
+        </div>
+        <div class="sort-actions">
+            <button class="btn primary-btn" onclick="applySort()">تطبيق الترتيب</button>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div class="empty-favorites" id="emptyFavorites">
+            <div class="empty-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h2>المفضلة فارغة</h2>
+            <p>لم تقم بإضافة أي آيات إلى المفضلة بعد</p>
+            <div class="empty-actions">
+                <button class="btn primary-btn" onclick="window.location.href='emotions.html'">
+                    <i class="fas fa-heart"></i>
+                    استكشاف المشاعر
+                </button>
+                <button class="btn secondary-btn" onclick="window.location.href='daily.html'">
+                    <i class="fas fa-star"></i>
+                    آية اليوم
+                </button>
+                <button class="btn" onclick="window.location.href='search.html'" style="background: var(--bg-secondary); color: var(--text-primary);">
+                    <i class="fas fa-search"></i>
+                    البحث عن آيات
+                </button>
+            </div>
+        </div>
+
+        <div class="favorites-container" id="favoritesContainer" style="display: none;">
+            <div class="favorites-groups" id="favoritesGroups"></div>
+            
+            <div class="all-favorites" id="allFavorites"></div>
+        </div>
+    </main>
+
+    <div class="favorites-tools">
+        <button class="tool-btn" onclick="exportFavorites()">
+            <i class="fas fa-download"></i>
+            تصدير
+        </button>
+        <button class="tool-btn" onclick="shareAllFavorites()">
+            <i class="fas fa-share-alt"></i>
+            مشاركة
+        </button>
+        <button class="tool-btn" onclick="toggleViewMode()" id="viewModeBtn">
+            <i class="fas fa-th-large"></i>
+            عرض
+        </button>
+        <button class="tool-btn danger" onclick="confirmClearAll()">
+            <i class="fas fa-trash"></i>
+            حذف الكل
+        </button>
+    </div>
+
+    <div class="confirmation-modal" id="clearConfirmModal">
+        <div class="confirmation-content">
+            <div class="confirmation-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3>حذف جميع المفضلة</h3>
+            <p>هل أنت متأكد من حذف جميع الآيات من المفضلة؟ لا يمكن التراجع عن هذا الإجراء.</p>
+            <div class="confirmation-actions">
+                <button class="btn secondary-btn" onclick="closeConfirmation()">إلغاء</button>
+                <button class="btn danger-btn" onclick="clearAllFavorites()">حذف الكل</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="emotions.html" class="nav-item">
+            <i class="fas fa-heart"></i>
+            <span>المشاعر</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <i class="fas fa-search"></i>
+            <span>بحث</span>
+        </a>
+        <a href="favorites.html" class="nav-item active">
+            <i class="fas fa-bookmark"></i>
+            <span>المفضلة</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>حسابي</span>
+        </a>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // بيانات تجريبية للآيات
+        const sampleVerses = [
+            {
+                id: 1,
+                surah: "البقرة",
+                surahNumber: 2,
+                ayah: 255,
+                arabic: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+                translation: "الله لا إله إلا هو الحي القيوم، لا تأخذه سنة ولا نوم، له ما في السماوات وما في الأرض، من ذا الذي يشفع عنده إلا بإذنه، يعلم ما بين أيديهم وما خلفهم، ولا يحيطون بشيء من علمه إلا بما شاء، وسع كرسيه السماوات والأرض، ولا يؤوده حفظهما، وهو العلي العظيم",
+                emotion: "التوكل",
+                emotionColor: "#d4af37",
+                emotionIcon: "fa-hand-holding-heart",
+                addedDate: "2024-01-15"
+            },
+            {
+                id: 2,
+                surah: "الرحمن",
+                surahNumber: 55,
+                ayah: 78,
+                arabic: "تَبَارَكَ اسْمُ رَبِّكَ ذِي الْجَلَالِ وَالْإِكْرَامِ",
+                translation: "تبارك اسم ربك ذي الجلال والإكرام",
+                emotion: "الشكر",
+                emotionColor: "#27ae60",
+                emotionIcon: "fa-hands-praying",
+                addedDate: "2024-01-14"
+            },
+            {
+                id: 3,
+                surah: "يس",
+                surahNumber: 36,
+                ayah: 58,
+                arabic: "سَلَامٌ قَوْلًا مِنْ رَبٍّ رَحِيمٍ",
+                translation: "سلام قولاً من رب رحيم",
+                emotion: "الرحمة",
+                emotionColor: "#3498db",
+                emotionIcon: "fa-hands-helping",
+                addedDate: "2024-01-13"
+            },
+            {
+                id: 4,
+                surah: "الشرح",
+                surahNumber: 94,
+                ayah: 5,
+                arabic: "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+                translation: "فإن مع العسر يسراً",
+                emotion: "الأمل",
+                emotionColor: "#f39c12",
+                emotionIcon: "fa-sun",
+                addedDate: "2024-01-12"
+            },
+            {
+                id: 5,
+                surah: "البقرة",
+                surahNumber: 2,
+                ayah: 286,
+                arabic: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+                translation: "لا يكلف الله نفساً إلا وسعها",
+                emotion: "الرحمة",
+                emotionColor: "#3498db",
+                emotionIcon: "fa-hands-helping",
+                addedDate: "2024-01-11"
+            }
+        ];
+
+        // بيانات تجريبية للإنجازات
+        const sampleAchievements = [
+            { id: 1, name: "المحب الأول", icon: "fa-heart", desc: "أول آية في المفضلة", achieved: true },
+            { id: 2, name: "المجموع 5", icon: "fa-star", desc: "5 آيات في المفضلة", achieved: true },
+            { id: 3, name: "المجتهد", icon: "fa-book", desc: "10 آيات في المفضلة", achieved: false }
+        ];
+
+        let currentSort = 'date';
+        let currentViewMode = 'list'; // 'list' أو 'grid'
+        let currentFavorites = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFavorites();
+            initTheme();
+        });
+        
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcon();
+        }
+        
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon();
+            
+            showToast(`تم التبديل إلى الوضع ${newTheme === 'light' ? 'الفاتح' : 'الداكن'}`, 'info');
+        }
+        
+        function updateThemeIcon() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (currentTheme === 'dark') {
+                themeIcon.className = 'fas fa-sun';
+                themeIcon.title = 'الوضع الفاتح';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                themeIcon.title = 'الوضع الداكن';
+            }
+        }
+        
+        function loadFavorites() {
+            // محاكاة تحميل المفضلة من localStorage
+            const savedFavorites = JSON.parse(localStorage.getItem('favorites')) || [1, 2, 3]; // IDs 1,2,3 كمثال
+            currentFavorites = savedFavorites.map(id => sampleVerses.find(v => v.id === id)).filter(v => v);
+            
+            updateUI();
+        }
+        
+        function updateUI() {
+            const countText = document.getElementById('favoritesCountText');
+            const emptyFavorites = document.getElementById('emptyFavorites');
+            const favoritesContainer = document.getElementById('favoritesContainer');
+            
+            if (countText) {
+                countText.textContent = `${currentFavorites.length} آية محفوظة`;
+            }
+            
+            if (currentFavorites.length === 0) {
+                if (emptyFavorites) emptyFavorites.style.display = 'block';
+                if (favoritesContainer) favoritesContainer.style.display = 'none';
+                return;
+            }
+            
+            if (emptyFavorites) emptyFavorites.style.display = 'none';
+            if (favoritesContainer) favoritesContainer.style.display = 'block';
+            
+            displayFavorites();
+            updateFavoritesGroups();
+        }
+        
+        function displayFavorites() {
+            const container = document.getElementById('allFavorites');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const sortedFavorites = sortFavorites(currentFavorites, currentSort);
+            
+            sortedFavorites.forEach(verse => {
+                const isPlaying = false; // محاكاة حالة التشغيل
+            
+                const verseElement = document.createElement('div');
+                verseElement.className = 'verse-item';
+                verseElement.dataset.verseId = verse.id;
+                
+                verseElement.innerHTML = `
+                    <button class="play-audio-btn" 
+                            data-verse-id="${verse.id}" 
+                            title="تشغيل الآية"
+                            onclick="playAudio(${verse.id})">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    
+                    <div class="verse-header">
+                        <div class="emotion-tag" style="color: ${verse.emotionColor}; border-color: ${verse.emotionColor}">
+                            <i class="fas ${verse.emotionIcon}"></i>
+                            ${verse.emotion}
+                        </div>
+                        <div class="verse-info">
+                            سورة ${verse.surah} - الآية ${verse.ayah}
+                        </div>
+                    </div>
+                    
+                    <div class="arabic-text">
+                        ${verse.arabic}
+                    </div>
+                    
+                    <div class="translation">
+                        ${verse.translation}
+                    </div>
+                    
+                    <div class="verse-actions">
+                        <button class="action-btn favorited" onclick="removeFromFavorites(${verse.id})">
+                            <i class="fas fa-heart"></i>
+                            محفوظة
+                        </button>
+                        
+                        <button class="action-btn" onclick="shareVerse(${verse.id})">
+                            <i class="fas fa-share-alt"></i>
+                            مشاركة
+                        </button>
+                        
+                        <button class="action-btn danger" onclick="removeFromFavorites(${verse.id})">
+                            <i class="fas fa-trash"></i>
+                            حذف
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(verseElement);
+            });
+        }
+        
+        function sortFavorites(favorites, sortBy) {
+            const sorted = [...favorites];
+            
+            switch(sortBy) {
+                case 'date':
+                    return sorted.sort((a, b) => new Date(b.addedDate) - new Date(a.addedDate));
+                case 'surah':
+                    return sorted.sort((a, b) => a.surahNumber - b.surahNumber || a.ayah - b.ayah);
+                case 'emotion':
+                    return sorted.sort((a, b) => a.emotion.localeCompare(b.emotion));
+                case 'alphabetical':
+                    return sorted.sort((a, b) => a.arabic.localeCompare(b.arabic));
+                case 'added':
+                    return sorted.sort((a, b) => new Date(a.addedDate) - new Date(b.addedDate));
+                default:
+                    return sorted;
+            }
+        }
+        
+        function updateFavoritesGroups() {
+            const container = document.getElementById('favoritesGroups');
+            if (!container || currentFavorites.length === 0) return;
+            
+            container.innerHTML = '';
+            
+            // تجميع حسب المشاعر
+            const groupedByEmotion = {};
+            currentFavorites.forEach(verse => {
+                if (!groupedByEmotion[verse.emotion]) {
+                    groupedByEmotion[verse.emotion] = [];
+                }
+                groupedByEmotion[verse.emotion].push(verse);
+            });
+            
+            // عرض المجموعات
+            for (const [emotion, verses] of Object.entries(groupedByEmotion)) {
+                if (verses.length > 1) {
+                    const groupElement = document.createElement('div');
+                    groupElement.className = 'favorites-group';
+                    
+                    const firstVerse = verses[0];
+                    groupElement.innerHTML = `
+                        <div class="group-header">
+                            <i class="fas ${firstVerse.emotionIcon}"></i>
+                            ${emotion} (${verses.length} آية)
+                        </div>
+                    `;
+                    
+                    container.appendChild(groupElement);
+                }
+            }
+        }
+        
+        function toggleSort() {
+            const sortPanel = document.getElementById('sortPanel');
+            if (sortPanel) {
+                sortPanel.style.display = sortPanel.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+        
+        function applySort() {
+            const selectedSort = document.querySelector('input[name="sort"]:checked').value;
+            currentSort = selectedSort;
+            
+            toggleSort();
+            displayFavorites();
+            
+            showToast(`تم تطبيق الترتيب حسب ${getSortName(selectedSort)}`, 'success');
+        }
+        
+        function getSortName(sortType) {
+            const sortNames = {
+                'date': 'الأحدث',
+                'surah': 'السور',
+                'emotion': 'المشاعر',
+                'alphabetical': 'الأبجدية',
+                'added': 'تاريخ الإضافة'
+            };
+            return sortNames[sortType] || 'الأحدث';
+        }
+        
+        function removeFromFavorites(verseId) {
+            // محاكاة حذف من المفضلة
+            currentFavorites = currentFavorites.filter(v => v.id !== verseId);
+            localStorage.setItem('favorites', JSON.stringify(currentFavorites.map(v => v.id)));
+            
+            updateUI();
+            showToast('تمت إزالة الآية من المفضلة', 'success');
+        }
+        
+        function playAudio(verseId) {
+            const verse = currentFavorites.find(v => v.id === verseId);
+            if (!verse) return;
+            
+            const playBtn = document.querySelector(`.play-audio-btn[data-verse-id="${verseId}"] i`);
+            if (playBtn) {
+                playBtn.className = playBtn.className.includes('fa-play') ? 'fas fa-pause' : 'fas fa-play';
+                const parentBtn = playBtn.closest('.play-audio-btn');
+                parentBtn.classList.toggle('playing');
+            }
+            
+            showToast(`جاري تشغيل آية ${verse.surah}:${verse.ayah}`, 'info');
+        }
+        
+        function shareVerse(verseId) {
+            const verse = currentFavorites.find(v => v.id === verseId);
+            if (!verse) return;
+            
+            const shareText = `آية ${verse.surah}:${verse.ayah}\n${verse.arabic}\n\n${verse.translation}\n\nتم المشاركة من تطبيق آيات المشاعر`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: `آية ${verse.surah}:${verse.ayah}`,
+                    text: shareText
+                });
+            } else {
+                navigator.clipboard.writeText(shareText);
+                showToast('تم نسخ الآية للمشاركة', 'success');
+            }
+        }
+        
+        function exportFavorites() {
+            if (currentFavorites.length === 0) {
+                showToast('لا توجد آيات في المفضلة للتصدير', 'warning');
+                return;
+            }
+            
+            const data = {
+                favorites: currentFavorites,
+                exportDate: new Date().toISOString(),
+                total: currentFavorites.length,
+                appInfo: {
+                    name: "آيات المشاعر",
+                    version: "1.0.0"
+                }
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            const url = URL.createObjectURL(dataBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `مفضلاتي-آيات-المشاعر-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('تم تصدير المفضلة بنجاح', 'success');
+        }
+        
+        function shareAllFavorites() {
+            if (currentFavorites.length === 0) {
+                showToast('لا توجد آيات في المفضلة للمشاركة', 'warning');
+                return;
+            }
+            
+            const versesText = currentFavorites.map(verse => 
+                `${verse.arabic}\n${verse.translation}\nسورة ${verse.surah} - الآية ${verse.ayah}\n`
+            ).join('\n---\n\n');
+            
+            const shareText = `مفضلاتي من آيات المشاعر (${currentFavorites.length} آية):\n\n${versesText}\n\nتم المشاركة من تطبيق آيات المشاعر`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: `مفضلاتي - ${currentFavorites.length} آية`,
+                    text: shareText
+                });
+            } else {
+                navigator.clipboard.writeText(shareText);
+                showToast('تم نسخ المفضلة إلى الحافظة', 'success');
+            }
+        }
+        
+        function toggleViewMode() {
+            currentViewMode = currentViewMode === 'list' ? 'grid' : 'list';
+            const viewModeBtn = document.getElementById('viewModeBtn');
+            
+            if (viewModeBtn) {
+                viewModeBtn.innerHTML = currentViewMode === 'list' ? 
+                    '<i class="fas fa-th-large"></i> شبكة' : 
+                    '<i class="fas fa-list"></i> قائمة';
+            }
+            
+            const container = document.getElementById('allFavorites');
+            if (container) {
+                container.style.display = currentViewMode === 'list' ? 'flex' : 'grid';
+                container.style.flexDirection = currentViewMode === 'list' ? 'column' : 'row';
+                container.style.gridTemplateColumns = currentViewMode === 'grid' ? 'repeat(auto-fill, minmax(300px, 1fr))' : '';
+            }
+            
+            showToast(`تم التبديل إلى وضع العرض ${currentViewMode === 'list' ? 'القائمة' : 'الشبكة'}`, 'info');
+        }
+        
+        function confirmClearAll() {
+            const modal = document.getElementById('clearConfirmModal');
+            if (modal) {
+                modal.style.display = 'flex';
+            }
+        }
+        
+        function closeConfirmation() {
+            const modal = document.getElementById('clearConfirmModal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        function clearAllFavorites() {
+            currentFavorites = [];
+            localStorage.removeItem('favorites');
+            
+            closeConfirmation();
+            updateUI();
+            
+            showToast('تم حذف جميع المفضلة', 'success');
+        }
+        
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) return;
+            
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas ${getToastIcon(type)}"></i>
+                <span>${message}</span>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        function getToastIcon(type) {
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+            return icons[type] || 'fa-info-circle';
+        }
+ 
+        window.toggleTheme = toggleTheme;
+        window.toggleSort = toggleSort;
+        window.applySort = applySort;
+        window.removeFromFavorites = removeFromFavorites;
+        window.playAudio = playAudio;
+        window.shareVerse = shareVerse;
+        window.exportFavorites = exportFavorites;
+        window.shareAllFavorites = shareAllFavorites;
+        window.toggleViewMode = toggleViewMode;
+        window.confirmClearAll = confirmClearAll;
+        window.closeConfirmation = closeConfirmation;
+        window.clearAllFavorites = clearAllFavorites;
+    </script>
+</body>
+</html>

@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>المشاعر - آيات المشاعر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Lateef:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <style>
+        
+        :root {
+            
+            --primary-color: #1a472a;
+            --primary-light: #2e5a3c;
+            --primary-dark: #0d2818;
+            --secondary-color: #c19a6b;
+            --accent-color: #d4af37;
+            
+            
+            --text-primary: #1a1a1a;
+            --text-secondary: #555;
+            --text-light: #888;
+            --text-on-dark: #ffffff;
+            
+            
+            --bg-primary: #fefefe;
+            --bg-secondary: #f5f5f5;
+            --bg-tertiary: #f0f0f0;
+            --bg-card: #ffffff;
+            
+        
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --error-color: #e74c3c;
+            --info-color: #3498db;
+            
+                --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+            
+        
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+        
+            --font-arabic: 'Scheherazade New', 'Amiri', serif;
+            --font-text: 'Amiri', serif;
+            
+        
+            --contrast-threshold: 4.5;
+        }
+
+       
+        [data-theme="dark"] {
+            --primary-color: #2e5a3c;
+            --primary-light: #3d6b4d;
+            --primary-dark: #1e472a;
+            --secondary-color: #d4b58c;
+            --accent-color: #e8c55c;
+            
+           
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-light: #999999;
+            
+           
+            --bg-primary: #121212;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #2a2a2a;
+            --bg-card: #1e1e1e;
+            
+           
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-text);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            direction: rtl;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+       
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--bg-tertiary);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+       
+        .app-header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(26, 71, 42, 0.1);
+            z-index: 1000;
+            height: 70px;
+            padding-top: env(safe-area-inset-top);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            padding: 0 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .page-title h1 {
+            font-family: var(--font-arabic);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .page-title p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 2px 0 0 0;
+        }
+
+        .back-btn, .icon-btn {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover, .icon-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+       
+        .main-content {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+        .welcome-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(26, 71, 42, 0.1);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-card h2 {
+            font-family: var(--font-arabic);
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .welcome-card p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+   
+        section {
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h3 {
+            font-family: var(--font-arabic);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+       
+        .quick-emotion-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+
+        .quick-emotion-btn {
+            padding: 14px 24px;
+            background: var(--bg-card);
+            border: 2px solid var(--bg-tertiary);
+            border-radius: var(--radius-xl);
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .quick-emotion-btn:hover {
+            background: rgba(26, 71, 42, 0.1);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quick-emotion-btn i {
+            font-size: 20px;
+        }
+
+   
+        .selection-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+            margin: 20px 0 30px;
+        }
+
+        .selection-option {
+            background: var(--bg-card);
+            border: 2px solid var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 150px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .selection-option:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            transform: translateX(100%);
+            transition: transform 0.6s ease;
+        }
+
+        .selection-option:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .selection-option:hover:before {
+            transform: translateX(0);
+        }
+
+        .selection-option.selected {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .selection-option.selected i {
+            color: white;
+        }
+
+        .selection-option i {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .selection-option h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .selection-option p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .selection-check {
+            margin-top: 15px;
+            color: white;
+            font-size: 22px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .selection-option.selected .selection-check {
+            opacity: 1;
+        }
+
+     
+        .selection-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 16px 24px;
+            border: 2px solid transparent;
+            border-radius: var(--radius-lg);
+            font-family: var(--font-text);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .primary-btn {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .secondary-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--bg-tertiary);
+        }
+
+        .secondary-btn:hover {
+            background: var(--bg-tertiary);
+            transform: translateY(-2px);
+        }
+
+  
+        .selection-result {
+            display: none;
+            margin-top: 30px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .selection-result.active {
+            display: block;
+        }
+
+        .selected-emotion-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 30px 25px;
+            border-radius: var(--radius-xl);
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .selected-emotion-header i {
+            font-size: 56px;
+            margin-bottom: 20px;
+            display: block;
+            opacity: 0.9;
+        }
+
+        .selected-emotion-header h2 {
+            font-family: var(--font-arabic);
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .selected-emotion-header p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .verse-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            font-size: 15px;
+            font-weight: 600;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+ 
+        .verses-list-container {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(26, 71, 42, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .verses-list-container h3 {
+            font-family: var(--font-arabic);
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--bg-tertiary);
+        }
+
+        .verses-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+   
+        .verse-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 25px 20px 20px;
+            box-shadow: var(--shadow-md);
+            border-right: 5px solid var(--primary-color);
+            position: relative;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .verse-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            transform: translateX(100%);
+            transition: transform 0.6s ease;
+        }
+
+        .verse-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .verse-item:hover:before {
+            transform: translateX(0);
+        }
+
+        .play-audio-btn {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            z-index: 2;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .play-audio-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .play-audio-btn.playing {
+            background: var(--error-color);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(231, 76, 60, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+            }
+        }
+
+        .verse-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-right: 60px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .emotion-tag {
+            background: rgba(26, 71, 42, 0.1);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid;
+        }
+
+        .verse-info {
+            font-size: 14px;
+            color: var(--accent-color);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            font-family: var(--font-arabic);
+            font-weight: 600;
+        }
+
+        .arabic-text {
+            font-family: var(--font-arabic);
+            font-size: 28px;
+            line-height: 2;
+            margin-bottom: 25px;
+            text-align: center;
+            color: var(--text-primary);
+            position: relative;
+            padding: 0 15px;
+        }
+
+        .arabic-text:before {
+            content: "﴿";
+            position: absolute;
+            right: 0;
+            top: -10px;
+            color: var(--accent-color);
+            font-size: 34px;
+            opacity: 0.3;
+        }
+
+        .arabic-text:after {
+            content: "﴾";
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            color: var(--accent-color);
+            font-size: 34px;
+            opacity: 0.3;
+        }
+
+        .translation {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            text-align: center;
+            font-style: italic;
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            line-height: 1.8;
+            border-right: 4px solid var(--secondary-color);
+        }
+
+        .explanation {
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(26, 71, 42, 0.05);
+            border-radius: var(--radius-lg);
+            border-right: 3px solid var(--primary-color);
+        }
+
+        .explanation strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .verse-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            font-size: 14px;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .verse-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .verse-meta i {
+            color: var(--primary-color);
+        }
+
+        .verse-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            padding: 14px 20px;
+            border: 2px solid transparent;
+            border-radius: var(--radius-lg);
+            font-family: var(--font-text);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .action-btn.favorited {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .action-btn.favorited:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .action-btn:not(.favorited) {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .action-btn:not(.favorited):hover {
+            background: rgba(26, 71, 42, 0.1);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .play-full-btn {
+            background: var(--accent-color);
+            color: var(--text-primary);
+        }
+
+        .play-full-btn:hover {
+            background: #f1c40f;
+            transform: translateY(-2px);
+        }
+
+    
+        .suggestion-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .suggestion-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 1px solid var(--bg-tertiary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .suggestion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .suggestion-card i {
+            font-size: 40px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .suggestion-card h4 {
+            font-size: 18px;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .suggestion-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+   
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(26, 71, 42, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-secondary);
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 80px;
+            position: relative;
+        }
+
+        .nav-item:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%) scaleX(0);
+            width: 60%;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: var(--radius-full);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+            margin-bottom: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item span {
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: var(--primary-color);
+            background: rgba(26, 71, 42, 0.1);
+        }
+
+        .nav-item:hover:before {
+            transform: translateX(50%) scaleX(1);
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+            background: rgba(26, 71, 42, 0.1);
+        }
+
+        .nav-item.active:before {
+            transform: translateX(50%) scaleX(1);
+        }
+
+        .nav-item.active i {
+            transform: scale(1.1);
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 90px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .toast {
+            padding: 18px 24px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-right: 6px solid var(--primary-color);
+            max-width: 500px;
+            margin: 0 auto;
+            border: 1px solid rgba(26, 71, 42, 0.1);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+        }
+
+        .toast.success {
+            border-right-color: var(--success-color);
+        }
+
+        .toast.success i {
+            color: var(--success-color);
+        }
+
+        .toast.error {
+            border-right-color: var(--error-color);
+        }
+
+        .toast.error i {
+            color: var(--error-color);
+        }
+
+        .toast.warning {
+            border-right-color: var(--warning-color);
+        }
+
+        .toast.warning i {
+            color: var(--warning-color);
+        }
+
+        .toast.info {
+            border-right-color: var(--info-color);
+        }
+
+        .toast.info i {
+            color: var(--info-color);
+        }
+
+        .toast i {
+            font-size: 22px;
+        }
+
+        .toast span {
+            flex: 1;
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 15px;
+            }
+            
+            .main-content {
+                padding: 15px;
+                padding-bottom: 90px;
+            }
+            
+            .selection-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .quick-emotion-buttons {
+                gap: 10px;
+            }
+            
+            .quick-emotion-btn {
+                min-width: calc(50% - 10px);
+                padding: 12px 15px;
+            }
+            
+            .verse-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                padding-right: 0;
+            }
+            
+            .arabic-text {
+                font-size: 24px;
+            }
+            
+            .translation {
+                font-size: 16px;
+            }
+            
+            .verse-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .verse-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .suggestion-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .selection-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-emotion-btn {
+                min-width: 100%;
+            }
+            
+            .arabic-text {
+                font-size: 22px;
+            }
+            
+            .nav-item {
+                padding: 8px 10px;
+                max-width: 70px;
+            }
+            
+            .nav-item i {
+                font-size: 20px;
+            }
+            
+            .nav-item span {
+                font-size: 11px;
+            }
+            
+            .selection-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+
+        @media (prefers-contrast: high) {
+            :root {
+                --primary-color: #0d2818;
+                --text-primary: #000000;
+                --text-secondary: #333333;
+            }
+            
+            [data-theme="dark"] {
+                --text-primary: #ffffff;
+                --text-secondary: #e0e0e0;
+            }
+        }
+
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --primary-color: #2e5a3c;
+                --text-primary: #ffffff;
+                --text-secondary: #cccccc;
+                --bg-primary: #121212;
+                --bg-secondary: #1a1a1a;
+                --bg-card: #1e1e1e;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <!-- شاشة التحميل -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loader"></div>
+            <p style="color: var(--text-secondary); font-size: 14px;">جاري تحميل المشاعر...</p>
+        </div>
+    </div>
+
+    <!-- الهيدر -->
+    <header class="app-header">
+        <div class="header-container">
+            <button class="back-btn" onclick="history.back()" aria-label="رجوع">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <div class="page-title">
+                <h1>المشاعر</h1>
+                <p>اختر حالتك النفسية</p>
+            </div>
+            
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleTheme()" aria-label="تبديل الوضع" id="themeToggle">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="icon-btn" id="resetSelection" onclick="resetSelection()" aria-label="إعادة التعيين">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- بطاقة الترحيب -->
+        <div class="welcome-card">
+            <h2><i class="fas fa-heart"></i> كيف تشعر اليوم؟</h2>
+            <p>اختر شعورك الحالي لتكتشف الآيات القرآنية المناسبة لك</p>
+        </div>
+
+        <!-- مشاعر سريعة -->
+        <section class="quick-emotion-section">
+            <div class="section-header">
+                <h3><i class="fas fa-bolt"></i> مشاعر شائعة</h3>
+            </div>
+            
+            <div class="quick-emotion-buttons" id="quickEmotionButtons"></div>
+        </section>
+
+        <!-- اختيار المشاعر -->
+        <section class="emotion-selection">
+            <div class="section-header">
+                <h3><i class="fas fa-list"></i> جميع المشاعر</h3>
+                <span id="selectedCount">0 مختارة</span>
+            </div>
+            
+            <div class="selection-options" id="selectionOptions"></div>
+            
+            <div class="selection-actions">
+                <button class="btn secondary-btn" onclick="clearSelection()">
+                    <i class="fas fa-times"></i>
+                    إلغاء الكل
+                </button>
+                <button class="btn primary-btn" onclick="showSelectedEmotions()" id="showVersesBtn" disabled>
+                    <i class="fas fa-eye"></i>
+                    عرض الآيات
+                </button>
+            </div>
+        </section>
+
+        <!-- نتيجة الاختيار -->
+        <section class="selection-result" id="selectionResult">
+            <div class="selected-emotion-header">
+                <i class="fas fa-heart" id="selectedEmotionIcon"></i>
+                <h2 id="selectedEmotionTitle">الآيات المختارة</h2>
+                <p id="selectedEmotionDescription">الآيات القرآنية المناسبة لمشاعرك</p>
+                <span class="verse-count" id="selectedVersesCount">0 آية</span>
+            </div>
+            
+            <div class="verses-list-container">
+                <h3 id="versesListTitle">الآيات المختارة</h3>
+                <div class="verses-list" id="selectedVersesList"></div>
+            </div>
+            
+            <div class="selection-result-actions" style="display: flex; gap: 12px; margin-top: 25px;">
+                <button class="btn secondary-btn" onclick="resetSelection()" style="flex: 1;">
+                    <i class="fas fa-redo"></i>
+                    اختيار جديد
+                </button>
+                <button class="btn primary-btn" onclick="saveSelection()" style="flex: 1;">
+                    <i class="fas fa-save"></i>
+                    حفظ الاختيار
+                </button>
+            </div>
+        </section>
+        
+        <!-- اقتراحات -->
+        <section class="suggested-emotions">
+            <div class="section-header">
+                <h3><i class="fas fa-lightbulb"></i> مقترحات لك</h3>
+            </div>
+            
+            <div class="suggestion-cards" id="suggestionCards"></div>
+        </section>
+    </main>
+
+    <!-- التنقل السفلي -->
+    <footer class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="emotions.html" class="nav-item active">
+            <i class="fas fa-heart"></i>
+            <span>المشاعر</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <i class="fas fa-search"></i>
+            <span>بحث</span>
+        </a>
+        <a href="favorites.html" class="nav-item">
+            <i class="fas fa-bookmark"></i>
+            <span>المفضلة</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>حسابي</span>
+        </a>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // بيانات المشاعر
+        const emotionsData = [
+            {
+                id: 1,
+                name: "الرحمة",
+                description: "آيات الرحمة والمغفرة",
+                icon: "fa-hands-helping",
+                color: "#3498db",
+                versesCount: 24,
+                category: "إيجابي",
+                isFeatured: true,
+                verses: [1, 5, 10]
+            },
+            {
+                id: 2,
+                name: "الصبر",
+                description: "آيات الصبر والتحمل",
+                icon: "fa-hourglass-half",
+                color: "#2ecc71",
+                versesCount: 18,
+                category: "إيجابي",
+                isFeatured: true,
+                verses: [2, 6, 11]
+            },
+            {
+                id: 3,
+                name: "الأمل",
+                description: "آيات التفاؤل والرجاء",
+                icon: "fa-sun",
+                color: "#f39c12",
+                versesCount: 22,
+                category: "إيجابي",
+                isFeatured: true,
+                verses: [3, 7, 12]
+            },
+            {
+                id: 4,
+                name: "التوكل",
+                description: "آيات التوكل على الله",
+                icon: "fa-hand-holding-heart",
+                color: "#9b59b6",
+                versesCount: 15,
+                category: "إيجابي",
+                verses: [4, 8, 13]
+            },
+            {
+                id: 5,
+                name: "المغفرة",
+                description: "آيات التوبة والمغفرة",
+                icon: "fa-redo",
+                color: "#1abc9c",
+                versesCount: 20,
+                category: "إيجابي",
+                isFeatured: true,
+                verses: [1, 9, 14]
+            },
+            {
+                id: 6,
+                name: "الجنة",
+                description: "آيات الجنة والنعيم",
+                icon: "fa-star",
+                color: "#e74c3c",
+                versesCount: 16,
+                category: "إيجابي",
+                verses: [2, 10, 15]
+            },
+            {
+                id: 7,
+                name: "الخوف",
+                description: "آيات التحذير والوعيد",
+                icon: "fa-exclamation-triangle",
+                color: "#c0392b",
+                versesCount: 12,
+                category: "تحذيري",
+                verses: [3, 11, 16]
+            },
+            {
+                id: 8,
+                name: "الرجاء",
+                description: "آيات الرجاء والتفاؤل",
+                icon: "fa-pray",
+                color: "#27ae60",
+                versesCount: 14,
+                category: "إيجابي",
+                verses: [4, 12, 17]
+            },
+            {
+                id: 9,
+                name: "التوبة",
+                description: "آيات التوبة والإنابة",
+                icon: "fa-undo",
+                color: "#8e44ad",
+                versesCount: 19,
+                category: "إيجابي",
+                verses: [5, 13, 18]
+            },
+            {
+                id: 10,
+                name: "الشكر",
+                description: "آيات الشكر والحمد",
+                icon: "fa-hands-praying",
+                color: "#f1c40f",
+                versesCount: 21,
+                category: "إيجابي",
+                isFeatured: true,
+                verses: [6, 14, 19]
+            }
+        ];
+
+        // بيانات الآيات
+        const versesData = [
+            {
+                id: 1,
+                surah: "البقرة",
+                surahNumber: 2,
+                ayah: 255,
+                arabic: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+                translation: "الله لا إله إلا هو الحي القيوم، لا تأخذه سنة ولا نوم، له ما في السماوات وما في الأرض، من ذا الذي يشفع عنده إلا بإذنه، يعلم ما بين أيديهم وما خلفهم، ولا يحيطون بشيء من علمه إلا بما شاء، وسع كرسيه السماوات والأرض، ولا يؤوده حفظهما، وهو العلي العظيم",
+                explanation: "آية الكرسي هي أعظم آية في القرآن، تضمنت توحيد الربوبية والألوهية والأسماء والصفات، وفيها صفات الله العظيمة من الحياة والقيومية والعلم والسلطان والإحاطة والجلال والعظمة.",
+                emotionId: 1,
+                juz: 3,
+                page: 42,
+                views: 1250
+            },
+            {
+                id: 2,
+                surah: "الرحمن",
+                surahNumber: 55,
+                ayah: 78,
+                arabic: "تَبَارَكَ اسْمُ رَبِّكَ ذِي الْجَلَالِ وَالْإِكْرَامِ",
+                translation: "تبارك اسم ربك ذي الجلال والإكرام",
+                explanation: "تمجيد لله تعالى بصفات الجلال والجمال، فتبارك اسمه المقدس العظيم ذي العظمة والكبرياء، والكريم المعظم الذي لا يقدر قدره.",
+                emotionId: 10,
+                juz: 27,
+                page: 532,
+                views: 890
+            },
+            {
+                id: 3,
+                surah: "يس",
+                surahNumber: 36,
+                ayah: 58,
+                arabic: "سَلَامٌ قَوْلًا مِنْ رَبٍّ رَحِيمٍ",
+                translation: "سلام قولاً من رب رحيم",
+                explanation: "تحية من الله تعالى لأهل الجنة، سلامًا دائمًا مستمرًا لا ينقطع، وهذا من كرمه ورحمته بأهل طاعته.",
+                emotionId: 1,
+                juz: 23,
+                page: 442,
+                views: 760
+            },
+            {
+                id: 4,
+                surah: "الشرح",
+                surahNumber: 94,
+                ayah: 5,
+                arabic: "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+                translation: "فإن مع العسر يسراً",
+                explanation: "بشرى من الله تعالى بأن مع كل عسر وشدة يأتي يسر وفرج، وهذا من رحمة الله بعباده ووعده الصادق.",
+                emotionId: 3,
+                juz: 30,
+                page: 596,
+                views: 1540
+            },
+            {
+                id: 5,
+                surah: "البقرة",
+                surahNumber: 2,
+                ayah: 286,
+                arabic: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+                translation: "لا يكلف الله نفساً إلا وسعها",
+                explanation: "عدل الله ورحمته بأنه لا يكلف الإنسان إلا ما يستطيعه، وهذا من يسر الشريعة ومراعاة حال المكلفين.",
+                emotionId: 1,
+                juz: 3,
+                page: 48,
+                views: 1120
+            },
+            {
+                id: 6,
+                surah: "آل عمران",
+                surahNumber: 3,
+                ayah: 139,
+                arabic: "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ",
+                translation: "ولا تهنوا ولا تحزنوا وأنتم الأعلون إن كنتم مؤمنين",
+                explanation: "تثبيت للمؤمنين ونهي عن الضعف والحزن، مع تذكيرهم بأن العزة والعلو لهم إذا كان إيمانهم صحيحاً.",
+                emotionId: 2,
+                juz: 4,
+                page: 68,
+                views: 980
+            },
+            {
+                id: 7,
+                surah: "يوسف",
+                surahNumber: 12,
+                ayah: 87,
+                arabic: "وَلَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ ۖ إِنَّهُ لَا يَيْأَسُ مِنْ رَوْحِ اللَّهِ إِلَّا الْقَوْمُ الْكَافِرُونَ",
+                translation: "ولا تيأسوا من روح الله إنه لا ييأس من روح الله إلا القوم الكافرون",
+                explanation: "نهي عن اليأس من رحمة الله وفرجه، لأن اليأس من رحمة الله صفة الكفار، والمؤمن دائم الرجاء.",
+                emotionId: 3,
+                juz: 13,
+                page: 245,
+                views: 1350
+            },
+            {
+                id: 8,
+                surah: "التوبة",
+                surahNumber: 9,
+                ayah: 51,
+                arabic: "قُلْ لَنْ يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا ۚ وَعَلَى اللَّهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ",
+                translation: "قل لن يصيبنا إلا ما كتب الله لنا هو مولانا وعلى الله فليتوكل المؤمنون",
+                explanation: "تأكيد على التوكل على الله والاعتقاد بالقدر، وأن المؤمن متوكل على ربه في جميع أموره.",
+                emotionId: 4,
+                juz: 10,
+                page: 192,
+                views: 920
+            },
+            {
+                id: 9,
+                surah: "الزمر",
+                surahNumber: 39,
+                ayah: 53,
+                arabic: "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ",
+                translation: "قل يا عبادي الذين أسرفوا على أنفسهم لا تقنطوا من رحمة الله إن الله يغفر الذنوب جميعاً إنه هو الغفور الرحيم",
+                explanation: "بشرى عظيمة للمذنبين بعدم القنوط من رحمة الله، وأن مغفرته تشمل جميع الذنوب لمن تاب وأناب.",
+                emotionId: 5,
+                juz: 24,
+                page: 461,
+                views: 2100
+            },
+            {
+                id: 10,
+                surah: "الفرقان",
+                surahNumber: 25,
+                ayah: 15,
+                arabic: "قُلْ أَذَٰلِكَ خَيْرٌ أَمْ جَنَّةُ الْخُلْدِ الَّتِي وُعِدَ الْمُتَّقُونَ ۚ كَانَتْ لَهُمْ جَزَاءً وَمَصِيرًا",
+                translation: "قل أذلك خير أم جنة الخلد التي وعد المتقون كانت لهم جزاءً ومصيراً",
+                explanation: "تفضيل لجنة الخلد على متاع الدنيا الزائل، وترغيب في الجنة التي أعدها الله للمتقين.",
+                emotionId: 6,
+                juz: 19,
+                page: 362,
+                views: 870
+            }
+        ];
+
+        let selectedEmotions = [];
+        let currentSelection = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initTheme();
+            loadEmotions();
+            setupQuickEmotions();
+            setupSuggestions();
+            updateSelectionCount();
+            
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 300);
+                }
+            }, 1000);
+        });
+        
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcon();
+        }
+        
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon();
+            
+            showToast(`تم التبديل إلى الوضع ${newTheme === 'light' ? 'الفاتح' : 'الداكن'}`, 'info');
+        }
+        
+        function updateThemeIcon() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (currentTheme === 'dark') {
+                themeIcon.className = 'fas fa-sun';
+                themeIcon.title = 'الوضع الفاتح';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                themeIcon.title = 'الوضع الداكن';
+            }
+        }
+        
+        function loadEmotions() {
+            const container = document.getElementById('selectionOptions');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            emotionsData.forEach(emotion => {
+                const option = document.createElement('div');
+                option.className = 'selection-option';
+                option.dataset.emotionId = emotion.id;
+                option.dataset.category = emotion.category;
+                option.setAttribute('role', 'button');
+                option.setAttribute('tabindex', '0');
+                option.setAttribute('aria-label', `${emotion.name} - ${emotion.description}`);
+                
+                option.innerHTML = `
+                    <i class="fas ${emotion.icon}" style="color: ${emotion.color}"></i>
+                    <h3>${emotion.name}</h3>
+                    <p>${emotion.description}</p>
+                    <div class="selection-check">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                `;
+                
+                option.addEventListener('click', () => toggleEmotionSelection(emotion.id));
+                option.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        toggleEmotionSelection(emotion.id);
+                    }
+                });
+                
+                container.appendChild(option);
+            });
+        }
+        
+        function setupQuickEmotions() {
+            const container = document.getElementById('quickEmotionButtons');
+            if (!container) return;
+            
+            const featuredEmotions = emotionsData.filter(e => e.isFeatured);
+            
+            container.innerHTML = '';
+            
+            featuredEmotions.forEach(emotion => {
+                const button = document.createElement('button');
+                button.className = 'quick-emotion-btn';
+                button.innerHTML = `
+                    <i class="fas ${emotion.icon}" style="color: ${emotion.color}"></i>
+                    <span>${emotion.name}</span>
+                `;
+                button.setAttribute('aria-label', `اختيار ${emotion.name} بسرعة`);
+                
+                button.addEventListener('click', () => selectQuickEmotion(emotion.id));
+                container.appendChild(button);
+            });
+        }
+        
+        function setupSuggestions() {
+            const container = document.getElementById('suggestionCards');
+            if (!container) return;
+            
+            const hour = new Date().getHours();
+            let suggestions = [];
+            
+            if (hour >= 5 && hour < 12) {
+                suggestions = emotionsData.filter(e => 
+                    e.name === 'الرحمة' || e.name === 'الأمل' || e.name === 'الشكر'
+                );
+            } else if (hour >= 12 && hour < 17) {
+                suggestions = emotionsData.filter(e => 
+                    e.name === 'الصبر' || e.name === 'التوكل' || e.name === 'التوبة'
+                );
+            } else {
+                suggestions = emotionsData.filter(e => 
+                    e.name === 'المغفرة' || e.name === 'الرجاء' || e.name === 'الجنة'
+                );
+            }
+            
+            container.innerHTML = '';
+            
+            suggestions.forEach(emotion => {
+                const card = document.createElement('div');
+                card.className = 'suggestion-card';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', `اقتراح: ${emotion.name} - ${emotion.description}`);
+                
+                card.innerHTML = `
+                    <i class="fas ${emotion.icon}" style="color: ${emotion.color}"></i>
+                    <h4>${emotion.name}</h4>
+                    <p>${emotion.description}</p>
+                    <button class="btn" onclick="selectQuickEmotion(${emotion.id})" style="background: ${emotion.color}; color: white; padding: 10px 20px; border-radius: 50px; font-size: 14px; border: none; cursor: pointer;">
+                        <i class="fas fa-plus"></i> اختر
+                    </button>
+                `;
+                
+                card.addEventListener('click', () => selectQuickEmotion(emotion.id));
+                card.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        selectQuickEmotion(emotion.id);
+                    }
+                });
+                
+                container.appendChild(card);
+            });
+        }
+        
+        function selectQuickEmotion(emotionId) {
+            const emotion = emotionsData.find(e => e.id === emotionId);
+            if (!emotion) return;
+            
+            const relatedEmotions = emotionsData.filter(e => 
+                e.category === emotion.category && e.id !== emotionId
+            );
+            
+            selectedEmotions = [emotion.id];
+            relatedEmotions.slice(0, 2).forEach(e => selectedEmotions.push(e.id));
+            
+            updateSelectionUI();
+            showSelectedEmotions();
+            
+            showToast(`تم اختيار ${emotion.name} ومشاعر مرتبطة`, 'success');
+        }
+        
+        function toggleEmotionSelection(emotionId) {
+            const index = selectedEmotions.indexOf(emotionId);
+            const option = document.querySelector(`.selection-option[data-emotion-id="${emotionId}"]`);
+            
+            if (index === -1) {
+                if (selectedEmotions.length >= 3) {
+                    showToast('يمكنك اختيار 3 مشاعر كحد أقصى', 'warning');
+                    return;
+                }
+                selectedEmotions.push(emotionId);
+                if (option) {
+                    option.classList.add('selected');
+                }
+            } else {
+                selectedEmotions.splice(index, 1);
+                if (option) {
+                    option.classList.remove('selected');
+                }
+            }
+            
+            updateSelectionCount();
+            updateShowButton();
+        }
+        
+        function updateSelectionCount() {
+            const countElement = document.getElementById('selectedCount');
+            if (countElement) {
+                countElement.textContent = `${selectedEmotions.length} مختارة`;
+            }
+        }
+        
+        function updateShowButton() {
+            const button = document.getElementById('showVersesBtn');
+            if (button) {
+                button.disabled = selectedEmotions.length === 0;
+                button.style.opacity = selectedEmotions.length === 0 ? '0.5' : '1';
+                button.style.cursor = selectedEmotions.length === 0 ? 'not-allowed' : 'pointer';
+            }
+        }
+        
+        function updateSelectionUI() {
+            document.querySelectorAll('.selection-option').forEach(option => {
+                const emotionId = parseInt(option.dataset.emotionId);
+                
+                if (selectedEmotions.includes(emotionId)) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            updateSelectionCount();
+            updateShowButton();
+        }
+        
+        function clearSelection() {
+            selectedEmotions = [];
+            updateSelectionUI();
+            showToast('تم إلغاء جميع الاختيارات', 'info');
+        }
+        
+        function resetSelection() {
+            selectedEmotions = [];
+            currentSelection = [];
+            
+            const resultSection = document.getElementById('selectionResult');
+            if (resultSection) {
+                resultSection.classList.remove('active');
+            }
+            
+            updateSelectionUI();
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            showToast('تم إعادة التعيين', 'info');
+        }
+        
+        function showSelectedEmotions() {
+            if (selectedEmotions.length === 0) {
+                showToast('الرجاء اختيار مشاعر أولاً', 'warning');
+                return;
+            }
+            
+            currentSelection = [...selectedEmotions];
+            
+            const emotions = emotionsData.filter(e => selectedEmotions.includes(e.id));
+            
+            let allVerses = [];
+            emotions.forEach(emotion => {
+                const emotionVerses = versesData.filter(v => emotion.verses.includes(v.id));
+                allVerses.push(...emotionVerses);
+            });
+            
+            allVerses = allVerses.sort(() => Math.random() - 0.5).slice(0, 8);
+            
+            const title = document.getElementById('selectedEmotionTitle');
+            const description = document.getElementById('selectedEmotionDescription');
+            const versesCount = document.getElementById('selectedVersesCount');
+            const listTitle = document.getElementById('versesListTitle');
+            const emotionIcon = document.getElementById('selectedEmotionIcon');
+            
+            if (title && emotions.length > 0) {
+                if (emotions.length === 1) {
+                    title.textContent = emotions[0].name;
+                    description.textContent = emotions[0].description;
+                    if (emotionIcon) {
+                        emotionIcon.className = `fas ${emotions[0].icon}`;
+                        emotionIcon.style.color = emotions[0].color;
+                    }
+                } else {
+                    title.textContent = 'مشاعر مختلطة';
+                    description.textContent = 'آيات مناسبة لعدة مشاعر';
+                    if (emotionIcon) {
+                        emotionIcon.className = 'fas fa-heart';
+                    }
+                }
+            }
+            
+            if (versesCount) {
+                versesCount.textContent = `${allVerses.length} آية`;
+            }
+            
+            if (listTitle) {
+                listTitle.textContent = emotions.length === 1 ? 
+                    `آيات ${emotions[0].name}` : 
+                    'آيات مختارة';
+            }
+            
+            displayVerses(allVerses);
+            
+            const resultSection = document.getElementById('selectionResult');
+            if (resultSection) {
+                resultSection.classList.add('active');
+                
+                setTimeout(() => {
+                    resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+        
+        function displayVerses(verses) {
+            const container = document.getElementById('selectedVersesList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (verses.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 60px 20px; text-align: center;">
+                        <i class="fas fa-book-open" style="font-size: 48px; color: var(--text-light); margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--text-primary); margin-bottom: 10px;">لا توجد آيات</h3>
+                        <p style="color: var(--text-secondary);">لم نجد آيات للمشاعر المختارة</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            verses.forEach(verse => {
+                const emotion = emotionsData.find(e => e.id === verse.emotionId);
+                const isFavorite = Math.random() > 0.5;
+                
+                const verseElement = document.createElement('div');
+                verseElement.className = 'verse-item';
+                verseElement.dataset.verseId = verse.id;
+                verseElement.setAttribute('role', 'article');
+                verseElement.setAttribute('aria-label', `آية ${verse.surah} الآية ${verse.ayah}`);
+                
+                verseElement.innerHTML = `
+                    <button class="play-audio-btn" onclick="playAudio(${verse.id})" aria-label="تشغيل الآية">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    
+                    <div class="verse-header">
+                        <div class="emotion-tag" style="color: ${emotion?.color || '#1a472a'}; border-color: ${emotion?.color || '#1a472a'}">
+                            <i class="fas ${emotion?.icon || 'fa-heart'}"></i>
+                            ${emotion?.name || 'غير معروف'}
+                        </div>
+                        <div class="verse-info">
+                            سورة ${verse.surah} - الآية ${verse.ayah}
+                        </div>
+                    </div>
+                    
+                    <div class="arabic-text">
+                        ${verse.arabic}
+                    </div>
+                    
+                    <div class="translation">
+                        ${verse.translation}
+                    </div>
+                    
+                    <div class="explanation">
+                        <strong>تفسير الآية:</strong>
+                        ${verse.explanation}
+                    </div>
+                    
+                    <div class="verse-meta">
+                        <span><i class="fas fa-book-open"></i> الجزء ${verse.juz}</span>
+                        <span><i class="fas fa-file-alt"></i> الصفحة ${verse.page}</span>
+                        <span><i class="fas fa-eye"></i> ${verse.views} مشاهدة</span>
+                    </div>
+                    
+                    <div class="verse-actions">
+                        <button class="action-btn ${isFavorite ? 'favorited' : ''}" onclick="toggleFavorite(${verse.id})">
+                            <i class="fas fa-heart"></i>
+                            ${isFavorite ? 'محفوظة' : 'حفظ'}
+                        </button>
+                        
+                        <button class="action-btn" onclick="shareVerse(${verse.id})">
+                            <i class="fas fa-share-alt"></i>
+                            مشاركة
+                        </button>
+                        
+                        <button class="action-btn play-full-btn" onclick="playAudio(${verse.id})">
+                            <i class="fas fa-play-circle"></i>
+                            تشغيل كامل
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(verseElement);
+            });
+        }
+        
+        function saveSelection() {
+            if (selectedEmotions.length === 0) {
+                showToast('لا توجد مشاعر مختارة للحفظ', 'warning');
+                return;
+            }
+            
+            const savedSelections = JSON.parse(localStorage.getItem('ayat_saved_selections') || '[]');
+            
+            const newSelection = {
+                id: Date.now(),
+                name: `اختيار ${new Date().toLocaleDateString('ar-EG')}`,
+                emotions: selectedEmotions,
+                verses: currentSelection,
+                createdAt: new Date().toISOString()
+            };
+            
+            savedSelections.push(newSelection);
+            localStorage.setItem('ayat_saved_selections', JSON.stringify(savedSelections));
+            
+            showToast('تم حفظ الاختيار بنجاح', 'success');
+        }
+        
+        function playAudio(verseId) {
+            const verse = versesData.find(v => v.id === verseId);
+            if (!verse) return;
+            
+            const playBtn = document.querySelector(`.play-audio-btn[onclick="playAudio(${verseId})"] i`);
+            if (playBtn) {
+                playBtn.className = playBtn.className.includes('fa-play') ? 'fas fa-pause' : 'fas fa-play';
+                const parentBtn = playBtn.closest('.play-audio-btn');
+                parentBtn.classList.toggle('playing');
+            }
+            
+            showToast(`جاري تشغيل آية ${verse.surah}:${verse.ayah}`, 'info');
+        }
+        
+        function toggleFavorite(verseId) {
+            const verse = versesData.find(v => v.id === verseId);
+            if (!verse) return;
+            
+            const favorites = JSON.parse(localStorage.getItem('ayat_favorites') || '[]');
+            const index = favorites.indexOf(verseId);
+            
+            if (index === -1) {
+                favorites.push(verseId);
+                showToast('تمت إضافة الآية إلى المفضلة', 'success');
+            } else {
+                favorites.splice(index, 1);
+                showToast('تمت إزالة الآية من المفضلة', 'info');
+            }
+            
+            localStorage.setItem('ayat_favorites', JSON.stringify(favorites));
+        }
+        
+        function shareVerse(verseId) {
+            const verse = versesData.find(v => v.id === verseId);
+            if (!verse) return;
+            
+            const emotion = emotionsData.find(e => e.id === verse.emotionId);
+            const shareText = `آية ${verse.surah}:${verse.ayah}\n${verse.arabic}\n\n${verse.translation}\n\n#آيات_المشاعر #${emotion?.name || 'قرآن'}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: `آية ${verse.surah}:${verse.ayah}`,
+                    text: shareText
+                });
+            } else {
+                navigator.clipboard.writeText(shareText);
+                showToast('تم نسخ الآية للمشاركة', 'success');
+            }
+        }
+        
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) return;
+            
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.setAttribute('role', 'alert');
+            toast.innerHTML = `
+                <i class="fas ${getToastIcon(type)}"></i>
+                <span>${message}</span>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        function getToastIcon(type) {
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+            return icons[type] || 'fa-info-circle';
+        }
+        
+        // دالات عامة
+        window.toggleTheme = toggleTheme;
+        window.toggleEmotionSelection = toggleEmotionSelection;
+        window.clearSelection = clearSelection;
+        window.resetSelection = resetSelection;
+        window.showSelectedEmotions = showSelectedEmotions;
+        window.saveSelection = saveSelection;
+        window.selectQuickEmotion = selectQuickEmotion;
+        window.playAudio = playAudio;
+        window.toggleFavorite = toggleFavorite;
+        window.shareVerse = shareVerse;
+    </script>
+</body>
+</html>
